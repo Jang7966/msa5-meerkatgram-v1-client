@@ -1,7 +1,51 @@
 <script setup>
+import { RouterLink } from 'vue-router';
+import { ref } from 'vue';
+import loginValidator from '../../router/validator/domain/auth/loginValidator';
 
+const loginForm = ref({
+  email: '',
+  password: '',
+})
+
+const validError = ref({
+  email: '',
+  password: '',
+});
+
+const handleSubmit = () => {
+  // 유효성 검사 
+  validError.value.email = loginValidator.email(loginForm.value.email);
+  validError.value.password = loginValidator.password(loginForm.value.password);
+
+  if(validError.value.email || validError.value.password) {
+    // 유효성 검사 실패시, `handleSubmit()` 처리 종료
+    return;
+  }
+
+  // 로그인 API 호출 
+  
+}
 </script>
 
 <template>
-  <h1>로그인 페이지</h1>
+  <main class="page page-narrow stack">
+    <h2 class="hero-logo">Meerkatgram</h2>
+    <form class="form" @submit.prevent="handleSubmit">
+      <div class="field">
+        <label for="email" class="field-laybel">이메일</label>
+        <input type="email" class="input" id="email" placeholder="user@example.com" v-model="loginForm.email">
+        <p class="msg-error" v-if="validError.email">{{ validError.email }}</p>
+      </div>
+
+      <div class="field">
+        <label for="password" class="field-laybel">비밀번호</label>
+        <input type="password" class="input" id="password" placeholder="비밀번호" v-model="loginForm.password">
+        <p class="msg-error" v-if="validError.password">{{ validError.password }}</p>
+      </div>
+
+      <button type="submit" class="btn btn=block">로그인</button>
+    </form>
+    <p class="link-row">아직 계정이 없으신가요? <RouterLink to="/sign-up">회원가입</RouterLink></p>
+  </main>
 </template>
