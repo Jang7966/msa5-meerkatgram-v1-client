@@ -1,7 +1,7 @@
 <script setup>
 import { RouterLink } from 'vue-router';
 import { ref } from 'vue';
-import loginValidator from '../../router/validator/domain/auth/loginValidator';
+import loginValidator from '../../utils/validator/domain/auth/loginValidator';
 
 const loginForm = ref({
   email: '',
@@ -24,7 +24,7 @@ const handleSubmit = () => {
   }
 
   // 로그인 API 호출 
-  
+
 }
 </script>
 
