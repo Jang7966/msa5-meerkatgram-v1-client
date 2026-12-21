@@ -1,7 +1,9 @@
 <script setup>
 import { RouterLink, useRouter } from 'vue-router';
+import { useAuthStore } from '../store/useAuthStore';
 
 const router = useRouter();   // 뷰 라우터에서 지원하는 함수 
+const authStore = useAuthStore();
 
 const redirectLogin = () => {
   // 기존 URL을 히스토리 스택에 추가하고 해당 URL로 이동 
@@ -12,6 +14,11 @@ const redirectSignup = () => {
   router.push('/sign-up');
 }
 
+const logout = () => {
+  // TODO : 로그아웃 구현시 작업 계속 
+  authStore.clearAuthStore();
+}
+
 </script>
 
 <template>
@@ -19,14 +26,22 @@ const redirectSignup = () => {
     <RouterLink class="logo" to="/">Meerkatgram</RouterLink>
     <div class="header-actions">
       <button 
+        v-if="!authStore.isLoggedIn"
         class="btn btn-small btn-outline"
         @click="redirectLogin()"
         >로그인</button>
 
       <button 
-        class="btn"
+        v-if="!authStore.isLoggedIn"
+        class="btn btn-small"
         @click="redirectSignup()"
         >회원가입</button>
+
+      <button 
+        v-if="authStore.isLoggedIn"
+        class="btn btn-small"
+        @click="logout()"
+        >로그아웃</button>
     </div>
   </header>
 </template>
